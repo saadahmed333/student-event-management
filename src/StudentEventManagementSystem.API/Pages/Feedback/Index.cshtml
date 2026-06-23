@@ -1,0 +1,115 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Feedback";
+}
+
+<h2 class="mb-4">Feedback</h2>
+
+<div class="content-card mb-4">
+    <div class="card-header bg-primary text-white rounded-top">
+        <h5 class="mb-0">Submit Feedback</h5>
+    </div>
+    <div class="card-body">
+        <form method="post" class="row g-3">
+            <div class="col-md-4">
+                <label asp-for="NewFeedback.StudentId" class="form-label">Student</label>
+                <select asp-for="NewFeedback.StudentId" class="form-select" asp-items="@(new SelectList(Model.Students, "StudentId", "FullName"))" required>
+                    <option value="">Select Student</option>
+                </select>
+                <span asp-validation-for="NewFeedback.StudentId" class="text-danger"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="NewFeedback.EventId" class="form-label">Event</label>
+                <select asp-for="NewFeedback.EventId" class="form-select" asp-items="@(new SelectList(Model.Events, "EventId", "Title"))" required>
+                    <option value="">Select Event</option>
+                </select>
+                <span asp-validation-for="NewFeedback.EventId" class="text-danger"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="NewFeedback.Rating" class="form-label">Rating (1-5)</label>
+                <select asp-for="NewFeedback.Rating" class="form-select" required>
+                    <option value="">Select Rating</option>
+                    <option value="1">1 - Poor</option>
+                    <option value="2">2 - Fair</option>
+                    <option value="3">3 - Good</option>
+                    <option value="4">4 - Very Good</option>
+                    <option value="5">5 - Excellent</option>
+                </select>
+                <span asp-validation-for="NewFeedback.Rating" class="text-danger"></span>
+            </div>
+            <div class="col-12">
+                <label asp-for="NewFeedback.Comment" class="form-label">Comment</label>
+                <textarea asp-for="NewFeedback.Comment" class="form-control" rows="3" required></textarea>
+                <span asp-validation-for="NewFeedback.Comment" class="text-danger"></span>
+            </div>
+            <div class="col-12">
+                <button type="submit" class="btn btn-success">
+                    <i class="bi bi-check-lg"></i> Submit Feedback
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="content-card">
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Student</th>
+                    <th>Event</th>
+                    <th>Rating</th>
+                    <th>Comment</th>
+                    <th>Submitted At</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var feedback in Model.Feedbacks)
+                {
+                    <tr>
+                        <td>@feedback.FeedbackId</td>
+                        <td><strong>@feedback.Student.FullName</strong></td>
+                        <td>@feedback.Event.Title</td>
+                        <td>
+                            @for (int i = 1; i <= 5; i++)
+                            {
+                                if (i <= feedback.Rating)
+                                {
+                                    <span class="text-warning">★</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">★</span>
+                                }
+                            }
+                        </td>
+                        <td>@feedback.Comment</td>
+                        <td>@feedback.SubmittedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                        <td>
+                            <form method="post" asp-page-handler="Delete" asp-route-id="@feedback.FeedbackId" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this feedback?');">
+                                <button type="submit" class="btn btn-sm btn-danger">
+                                    <i class="bi bi-trash"></i> Delete
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @if (Model.Feedbacks.Count == 0)
+    {
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle me-2"></i>
+            No feedback found. Submit feedback for an event above.
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

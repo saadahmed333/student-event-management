@@ -1,0 +1,45 @@
+@page
+@model EditModel
+@{
+    ViewData["Title"] = "Edit Student";
+}
+
+<h2 class="mb-4">Edit Student</h2>
+
+<div class="content-card">
+    <form method="post">
+        
+        <div class="mb-3">
+            <label asp-for="Student.FullName" class="form-label">Full Name</label>
+            <input asp-for="Student.FullName" class="form-control" required />
+            <span asp-validation-for="Student.FullName" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Student.Email" class="form-label">Email</label>
+            <input asp-for="Student.Email" type="email" class="form-control" required />
+            <span asp-validation-for="Student.Email" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Student.RollNumber" class="form-label">Roll Number</label>
+            <input asp-for="Student.RollNumber" class="form-control" required />
+            <span asp-validation-for="Student.RollNumber" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Student.Department" class="form-label">Department</label>
+            <input asp-for="Student.Department" class="form-control" required />
+            <span asp-validation-for="Student.Department" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            <i class="bi bi-pencil"></i> Update
+        </button>
+        <a asp-page="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

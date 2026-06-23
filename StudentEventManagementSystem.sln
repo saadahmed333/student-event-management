@@ -1,0 +1,34 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.8.34330.188
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StudentEventManagementSystem.API", "src\StudentEventManagementSystem.API\StudentEventManagementSystem.API.csproj", "{4DC4AB1C-2FDB-446A-B55D-F314B43F4A29}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StudentEventManagementSystem.Core", "src\StudentEventManagementSystem.Core\StudentEventManagementSystem.Core.csproj", "{EA2A2742-001C-4CA7-8AB5-9972F051D56B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StudentEventManagementSystem.Infrastructure", "src\StudentEventManagementSystem.Infrastructure\StudentEventManagementSystem.Infrastructure.csproj", "{E2C09346-A042-4853-B68E-E3809EB4726B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{4DC4AB1C-2FDB-446A-B55D-F314B43F4A29}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4DC4AB1C-2FDB-446A-B55D-F314B43F4A29}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4DC4AB1C-2FDB-446A-B55D-F314B43F4A29}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4DC4AB1C-2FDB-446A-B55D-F314B43F4A29}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EA2A2742-001C-4CA7-8AB5-9972F051D56B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EA2A2742-001C-4CA7-8AB5-9972F051D56B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EA2A2742-001C-4CA7-8AB5-9972F051D56B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EA2A2742-001C-4CA7-8AB5-9972F051D56B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E2C09346-A042-4853-B68E-E3809EB4726B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E2C09346-A042-4853-B68E-E3809EB4726B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E2C09346-A042-4853-B68E-E3809EB4726B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E2C09346-A042-4853-B68E-E3809EB4726B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

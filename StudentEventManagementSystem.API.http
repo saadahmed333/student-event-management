@@ -1,0 +1,85 @@
+@baseUrl = http://localhost:5183/api
+
+### Create a student
+POST {{baseUrl}}/students
+Content-Type: application/json
+
+{
+  "fullName": "Hamza Tariq",
+  "email": "hamza.tariq@university.edu",
+  "rollNumber": "BSE-150",
+  "department": "Software Engineering"
+}
+
+### List all students
+GET {{baseUrl}}/students
+
+### List upcoming events (paginated)
+GET {{baseUrl}}/events?pageNumber=1&pageSize=10
+
+### Get a single event
+GET {{baseUrl}}/events/1
+
+### Create a new event
+POST {{baseUrl}}/events
+Content-Type: application/json
+
+{
+  "title": "Hackathon 2026",
+  "description": "24-hour coding competition for all departments.",
+  "venue": "Computer Lab 3",
+  "eventDate": "2026-08-15T09:00:00Z",
+  "capacity": 80,
+  "category": "Technical"
+}
+
+### Update an event
+PUT {{baseUrl}}/events/1
+Content-Type: application/json
+
+{
+  "title": "AI & Machine Learning Workshop (Updated)",
+  "description": "Updated description.",
+  "venue": "Main Auditorium",
+  "eventDate": "2026-08-20T09:00:00Z",
+  "capacity": 120,
+  "category": "Technical"
+}
+
+### Delete an event
+DELETE {{baseUrl}}/events/4
+
+### Search events by name or venue
+GET {{baseUrl}}/events/search?query=workshop
+
+### Filter events sorted by venue
+GET {{baseUrl}}/events/filter?sort=venue
+
+### Register a student for an event
+POST {{baseUrl}}/registrations
+Content-Type: application/json
+
+{
+  "studentId": 1,
+  "eventId": 1
+}
+
+### Get registrations for an event
+GET {{baseUrl}}/registrations/event/1
+
+### Get registrations for a student
+GET {{baseUrl}}/registrations/student/1
+
+### Submit feedback for a completed event (eventId 3 is seeded in the past)
+POST {{baseUrl}}/feedback
+Content-Type: application/json
+
+{
+  "studentId": 1,
+  "eventId": 3,
+  "rating": 5,
+  "comment": "Very informative session, well organized!"
+}
+
+### Get feedback for an event
+GET {{baseUrl}}/feedback/event/3
